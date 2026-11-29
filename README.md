@@ -106,7 +106,7 @@ Building from source requires Go 1.27.1 or newer.
 Pushing a `v`-prefixed tag triggers the release workflow:
 
 ```bash
-VERSION="0.1.0"
+VERSION="0.1.1"
 git switch master
 git pull --ff-only origin master
 git tag -a "v${VERSION}" -m "Release v${VERSION}"
