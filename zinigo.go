@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/SR-G/argweave"
+	"github.com/SR-G/argweave/preparse"
 	"github.com/pdfcpu/pdfcpu/pkg/api"
 	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model"
 )
@@ -158,29 +159,11 @@ type parameters struct {
 	DebugDir        string `arg:"long=debug-dir,env=ZINIGO_DEBUG_DIR,default=debug,help=Directory for per-page debug dumps"`
 }
 
-func normalizeLegacyFlags(args []string) ([]string, error) {
-	normalized := make([]string, len(args))
-	afterSeparator := false
-	for i, arg := range args {
-		if arg == "--" {
-			afterSeparator = true
-		} else if !afterSeparator && strings.HasPrefix(arg, "-") && !strings.HasPrefix(arg, "--") {
-			name := strings.TrimPrefix(arg, "-")
-			name, _, _ = strings.Cut(name, "=")
-			if len(name) > 1 {
-				arg = "-" + arg
-			}
-		}
-		normalized[i] = arg
-	}
-	return normalized, nil
-}
-
 func main() {
 	var params parameters
 	parser, err := argweave.New(&params, argweave.AppConfig{
 		Name:     "ZiniGo",
-		PreParse: normalizeLegacyFlags,
+		PreParse: preparse.LegacyFlags,
 	})
 	if err != nil {
 		log.Fatalf("configure command line: %v", err)

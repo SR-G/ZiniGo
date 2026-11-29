@@ -4,7 +4,7 @@ go 1.27.1
 
 // github.com/pdfcpu/pdfcpu v0.9.1
 require (
-	github.com/SR-G/argweave v0.1.5
+	github.com/SR-G/argweave v0.1.6
 	github.com/pdfcpu/pdfcpu v0.12.1
 )
 
@@ -23,3 +23,5 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
+
+replace github.com/SR-G/argweave => ../argweave
