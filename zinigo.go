@@ -181,6 +181,13 @@ func main() {
 
 	fmt.Println("🔐 Logging in...")
 	login, err := loginSync(params.Email, params.Password, params.Fingerprint, cfg)
+	if isRecaptchaLoginError(err) {
+		fmt.Println("Zinio requires a CAPTCHA; opening a browser for sign-in...")
+		login, err = loginInBrowser(cfg)
+		if err == nil {
+			fmt.Println("✓ Sign-in confirmed; browser closed. Continuing...")
+		}
+	}
 	if err != nil {
 		fmt.Printf("❌ login failed: %v\n", err)
 		return
@@ -505,7 +512,7 @@ func loginSync(email, password, fp string, svc serviceCfg) (*loginResp, error) {
 	resp.Body.Close()
 	dumpReq(resp, body)
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("login %s: %s", resp.Status, body)
+		return nil, &loginResponseError{status: resp.Status, body: body}
 	}
 	var lr loginResp
 	if json.Unmarshal(body, &lr) != nil {

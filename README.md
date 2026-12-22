@@ -84,12 +84,14 @@ OPTIONS:
 
 ## Requirements
 
-No browser is required. Install `qpdf` and `awk` only if you use `--stripmenus`.
+Install `qpdf` and `awk` only if you use `--stripmenus`. If Zinio requires a reCAPTCHA challenge, ZiniGo opens a visible Chrome or Chromium browser. Sign in and complete any challenge, then leave the browser open; the page should resubmit after the CAPTCHA. If it stays on the sign-in form, submit it again. ZiniGo closes the browser automatically after confirming sign-in and continues.
 
 ## How it works
 ZiniGo logs into Zinio and retrieves your library of issues.
 
 It downloads and decrypts the issue pages as PDFs, then combines them into one PDF per issue. The optional `--stripmenus` feature uses `qpdf` and `awk` to remove the small TL badge.
+
+When Zinio rejects direct login because of reCAPTCHA, ZiniGo opens the official sign-in page in a temporary browser session. Sign in and complete any challenge in that window; do not close it yourself. ZiniGo detects the successful login, closes the browser automatically, and continues.
 
 ## DEV
 
